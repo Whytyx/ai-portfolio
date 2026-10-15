@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I Build with AI — Tee · The TEE CUT</title>
+<meta name="description" content="Portfolio of Tee (The TEE CUT): projects built with a team of AI agents — a TikTok news channel, apps, websites, a game, trading research, training decks and digital products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c10; --bg2:#13131a; --card:#191922; --line:#2a2a36; --ink:#f4f2ee; --mute:#a3a1ad;
+  --lime:#c8f560; --coral:#ff7a59; --lilac:#b9a3ff; --sky:#6fd3ff; --gold:#f5c451;
+  --r:20px; --max:1180px;
+  --fd:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fb:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.1;letter-spacing:-.02em}
+.eyebrow{font:600 12px/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.mute{color:var(--mute)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(12,12,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{font:700 18px var(--fd);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--lime)}
+.nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--mute)}
+.nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:110px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:780px;height:780px;background:radial-gradient(circle,rgba(200,245,96,.20),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-200px;bottom:-300px;width:700px;height:700px;background:radial-gradient(circle,rgba(185,163,255,.18),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,92px);margin:18px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lime),var(--sky) 55%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px;color:#d6d4dc;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{border:1px solid var(--line);background:var(--bg2);padding:7px 13px;border-radius:999px;font-size:13px;color:#d6d4dc}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font:600 15px var(--fd);text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--lime);color:#111}
+.btn.s{border:1px solid var(--line);background:var(--bg2)}
+.collage{position:relative;height:520px}
+.collage .ph{position:absolute;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:var(--card)}
+.collage .ph img{width:100%;height:100%;object-fit:cover}
+.collage .a{width:210px;height:373px;left:0;top:40px;transform:rotate(-5deg)}
+.collage .b{width:200px;height:433px;left:170px;top:0;z-index:2}
+.collage .c{width:210px;height:373px;right:0;top:80px;transform:rotate(5deg)}
+.collage .d{width:110px;height:110px;left:120px;bottom:0;z-index:3;border-radius:26px}
+
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.sh{max-width:760px;margin-bottom:44px}
+.sh h2{font-size:clamp(32px,4.4vw,52px);margin:14px 0 14px}
+.sh p{color:var(--mute);font-size:17px}
+.num{font:700 13px var(--fd);color:var(--bg);background:var(--lime);border-radius:8px;padding:3px 8px;margin-right:10px;vertical-align:3px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;position:relative;overflow:hidden}
+.agent::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c,var(--lime))}
+.agent .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.06);margin-bottom:14px}
+.agent h3{font-size:19px;margin-bottom:8px}
+.agent p{font-size:14px;color:var(--mute)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;font:600 14px var(--fd);color:var(--mute)}
+.flow b{color:var(--ink);background:var(--bg2);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600}
+.callout{margin-top:22px;background:linear-gradient(135deg,rgba(200,245,96,.08),rgba(185,163,255,.08));border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;color:#d6d4dc;font-size:15px}
+
+/* project layout */
+.proj-head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-bottom:40px}
+.proj-head h2{font-size:clamp(32px,4.4vw,54px);margin:14px 0 0}
+.proj-head p{color:#cfcdd6;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#d6d4dc;border:1px solid var(--line)}
+.tag.warn{color:var(--gold);border-color:rgba(245,196,81,.35);background:rgba(245,196,81,.08)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+figure img,figure video{width:100%;background:#000}
+figcaption{padding:12px 16px 14px;font-size:13.5px;color:var(--mute)}
+figcaption strong{color:var(--ink);font-weight:600;display:block;font-size:14.5px;margin-bottom:2px}
+.vert img,.vert video{aspect-ratio:9/16;object-fit:cover}
+.wide img{aspect-ratio:16/9;object-fit:cover}
+.shot img{aspect-ratio:1290/2796;object-fit:cover}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card ul{list-style:none;display:grid;gap:8px}
+.card li{padding-left:22px;position:relative;font-size:15px;color:#d6d4dc}
+.card li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:3px;background:var(--c,var(--lime))}
+.split{counter-reset:s}
+.steps{display:grid;gap:12px}
+.step{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.step::before{content:counter(s,decimal-leading-zero);font:700 15px var(--fd);color:var(--bg);background:var(--c,var(--lime));border-radius:10px;height:34px;display:grid;place-items:center}
+.step h4{font-size:16px;margin-bottom:3px}
+.step p{font-size:14px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--fd);text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.links a:hover{border-color:var(--lime);color:var(--lime)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.sub{font:600 13px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:44px 0 16px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.strip img{width:118px;flex:0 0 auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line);scroll-snap-align:start}
+.audio{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-top:18px}
+.audio audio{flex:1;min-width:240px}
+.badge{display:inline-block;font:600 11px var(--fd);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:var(--lime);color:#111}
+.badge.o{background:var(--coral)} .badge.l{background:var(--lilac)} .badge.g{background:var(--gold)} .badge.n{background:#3a3a48;color:var(--ink)}
+.light img{background:#fff;object-fit:contain!important;padding:8px}
+.mascot{position:relative;background:radial-gradient(circle at 50% 60%,#f3efe6,#e7e0d1);display:grid;place-items:center;padding:24px}
+.mascot img{width:78%;background:transparent}
+
+/* themed section accents */
+#tiktok{--c:var(--lime)}
+#pricepixel{--c:#ff8fb1}
+#gold{--c:var(--gold)}
+#hotel{--c:#9fd1b8}
+#ksquad{--c:var(--lilac)}
+#sudgreeek{--c:#ffd36e}
+#game{--c:var(--sky)}
+#digital{--c:var(--coral)}
+section .eyebrow{color:var(--c,var(--lime))}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.process .card p{font-size:14.5px;color:var(--mute)}
+.process .card .k{font:700 34px var(--fd);color:var(--lime);margin-bottom:6px;line-height:1}
+
+/* index */
+.index{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.index a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .15s}
+.index a:hover{border-color:var(--lime)}
+.index b{font:600 16px var(--fd);display:block}
+.index span{font-size:13px;color:var(--mute)}
+
+footer{border-top:1px solid var(--line);padding:56px 0 64px;color:var(--mute);font-size:14px}
+footer .big{font:700 clamp(30px,5vw,58px) var(--fd);color:var(--ink);letter-spacing:-.02em;margin-bottom:14px}
+footer .big span{color:var(--lime)}
+
+.sg-top{grid-template-columns:2.2fr 1fr;align-items:start}
+/* responsive */
+@media (max-width:1080px){
+  .team{grid-template-columns:repeat(3,1fr)}
+  .g6{grid-template-columns:repeat(3,1fr)}
+  .g5{grid-template-columns:repeat(3,1fr)}
+  .process,.index{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero{padding:64px 0 56px}
+  .hero .wrap,.proj-head,.split{grid-template-columns:1fr;gap:28px}
+  .collage{height:440px;max-width:420px;margin:0 auto;width:100%}
+  .collage .a{width:160px;height:284px;top:50px}
+  .collage .b{width:170px;height:368px;left:calc(50% - 85px)}
+  .collage .c{width:160px;height:284px;top:70px}
+  .collage .d{width:84px;height:84px;left:24px;bottom:4px}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:1fr}
+  .sg-top{grid-template-columns:1.6fr 1fr}
+  section{padding:68px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .team{grid-template-columns:1fr 1fr}
+  .team .agent:last-child{grid-column:1/-1}
+  .g5,.g6{grid-template-columns:repeat(2,1fr)}
+  .process,.index{grid-template-columns:1fr}
+  .hero p.lead{font-size:17px}
+  .agent{padding:18px 16px}
+  .g4.keep4{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top">The <span>TEE</span> CUT</a>
+  <ul>
+    <li><a href="#team">AI Team</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#links">Links</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="eyebrow">Portfolio · Tee · The TEE CUT</div>
+    <h1>What I build<br>with <em>AI</em>.</h1>
+    <p class="lead">I'm Tee. I run a team of AI agents like a small studio: I set the brief, the agents research, write, design, code and check each other's work, and I sign off. Here is what we have shipped so far.</p>
+    <div class="chips">
+      <span class="chip">TikTok news channel</span><span class="chip">iOS + web app</span><span class="chip">Websites</span><span class="chip">Online shop</span><span class="chip">Browser game</span><span class="chip">Trading research</span><span class="chip">Training decks</span><span class="chip">Digital products</span>
+    </div>
+    <div class="cta">
+      <a class="btn p" href="#projects">See the projects ↓</a>
+      <a class="btn s" href="https://www.tiktok.com/@theteecut" target="_blank" rel="noopener">@theteecut on TikTok ↗</a>
+    </div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <div class="ph a"><img src="assets/tiktok/gemini-cover-03.jpg" alt=""></div>
+    <div class="ph b"><img src="assets/pricepixel/02-compare-many.jpg" alt=""></div>
+    <div class="ph c"><img src="assets/game/play-1.jpg" alt=""></div>
+    <div class="ph d"><img src="assets/pricepixel/icon.png" alt=""></div>
+  </div>
+</div></header>
+
+<!-- AI TEAM -->
+<section id="team"><div class="wrap">
+  <div class="sh">
+    <div class="eyebrow">The AI team</div>
+    <h2>One editor-in-chief, many specialist agents.</h2>
+    <p>Each agent has a clear role, a brief and its own quality checks. The core crew below runs the TikTok channel; the same way of working is reused for apps, websites, decks and research.</p>
+  </div>
+  <div class="team">
+    <div class="agent" style="--c:var(--lime)"><div class="ic">🧭</div><h3>Editor</h3><p>Picks Thai-relevant news, writes the voiceover script from a hook template, storyboards shots, directs the team and runs QC.</p></div>
+    <div class="agent" style="--c:var(--sky)"><div class="ic">🎞️</div><h3>Footage</h3><p>Moving 9:16 B-roll, ~8 s per shot, 10 shots a day: stock clips plus code-made motion graphics (price charts, terminals, dashboards).</p></div>
+    <div class="agent" style="--c:var(--lilac)"><div class="ic">🎙️</div><h3>Voice</h3><p>Thai male, deep-tone narration in a friendly “friend telling the news” style. Delivers .vtt subtitle files for timing.</p></div>
+    <div class="agent" style="--c:var(--coral)"><div class="ic">✂️</div><h3>Production</h3><p>Cuts B-roll to the voiceover rhythm, burns Thai subtitles, adds on-screen text and revises from editor QC notes.</p></div>
+    <div class="agent" style="--c:var(--gold)"><div class="ic">📣</div><h3>Marketing</h3><p>Captions, trending hashtags, TikTok Studio upload and a post log sheet. Prepares upload-ready files.</p></div>
+  </div>
+  <div class="flow"><b>Tee · brief</b>→<b>Editor</b>→<b>Footage + Voice</b>→<b>Production</b>→<b>Editor QC</b>→<b>Marketing</b>→<b>Tee · sign-off</b></div>
+</div></section>
+
+<div id="projects"></div>
+
+<!-- 1 TIKTOK -->
+<section id="tiktok"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 01 · Content</div>
+      <h2>AI TikTok news channel — The TEE CUT</h2>
+    </div>
+    <div>
+      <p>Short Thai news clips for @theteecut, made by a five-agent newsroom. Every day: pick a story, script a 2-second hook, shoot ten moving 9:16 shots, narrate, cut, subtitle, caption and log.</p>
+      <div class="tags"><span class="tag">9:16 · 1080×1920</span><span class="tag">Thai subtitles</span><span class="tag">Stock + code-made motion graphics</span><span class="tag">Daily packages</span></div>
+    </div>
+  </div>
+
+  <div class="grid g4">
+    <figure class="vert">
+      <a href="https://www.tiktok.com/@theteecut/video/7687446821169368328" target="_blank" rel="noopener"><img src="assets/tiktok/gemini-cover-03.jpg" alt="Gemini story cover" loading="lazy"></a>
+      <figcaption><span class="badge">Posted · Sep 20</span><strong>Gemini hacks 3 companies</strong>First post on the channel. <a href="https://www.tiktok.com/@theteecut/video/7687446821169368328" target="_blank" rel="noopener">Watch on TikTok ↗</a></figcaption>
+    </figure>
+    <figure class="vert">
+      <video controls preload="none" playsinline poster="assets/tiktok/btc-poster.jpg"><source src="assets/tiktok/btc.mp4" type="video/mp4"></video>
+      <figcaption><span class="badge n">Sep 20</span><strong>BTC short liquidation</strong>Bitcoin around $80k, explained with motion-graphic charts.</figcaption>
+    </figure>
+    <figure class="vert">
+      <video controls preload="none" playsinline poster="assets/tiktok/flood-poster.jpg"><source src="assets/tiktok/flood.mp4" type="video/mp4"></video>
+      <figcaption><span class="badge">Posted · Sep 27</span><strong>Bangkok flood</strong>Went through QC to v7 before posting. <a href="https://www.tiktok.com/@theteecut/video/7690094618666355989" target="_blank" rel="noopener">Watch on TikTok ↗</a></figcaption>
+    </figure>
+    <figure class="vert">
+      <video controls preload="none" playsinline poster="assets/tiktok/ai-sandbox-poster.jpg"><source src="assets/tiktok/ai-sandbox.mp4" type="video/mp4"></video>
+      <figcaption><span class="badge l">Sep 28 · Tee's voice</span><strong>AI agent escapes its sandbox</strong>61.8 s, 1080×1920, Tee's own voice + Thai subtitles.</figcaption>
+    </figure>
+  </div>
+
+  <div class="audio">
+    <span class="badge l">AI narration sample</span>
+    <audio controls preload="none" src="assets/tiktok/ai-narration-sample.mp3"></audio>
+    <span class="mute" style="font-size:13.5px">Voice agent's draft for Sep 28. Note: published clips used Tee's own voice.</span>
+  </div>
+
+  <div class="sub">How a clip gets made</div>
+  <div class="split">
+    <div class="steps">
+      <div class="step"><div><h4>Editor picks the story</h4><p>Thai-relevant news, a hook template, a VO script and a shot-by-shot storyboard.</p></div></div>
+      <div class="step"><div><h4>Footage agent shoots 10 moving shots</h4><p>~8 s each. Self-QC rules: no still images, no Ken Burns pans, no black bars.</p></div></div>
+      <div class="step"><div><h4>Voice agent narrates</h4><p>Deep, friendly Thai narration plus .vtt subtitles. Cut one draft from ~84 s to ~57 s to fit the brief.</p></div></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h4>Production cuts to the rhythm</h4><p>Shots retimed to sentences, Thai subtitles burned at the bottom, on-screen text added.</p></div></div>
+      <div class="step"><div><h4>Editor QC loop</h4><p>Notes like “swap the shot with foreign signage” go back to production until it passes.</p></div></div>
+      <div class="step"><div><h4>Marketing ships it</h4><p>Caption, trending hashtags, TikTok Studio upload, post log. Compressed a 50 MB+ file to ~38 MB at 1080×1920.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sub">QC strip · Sep 28 shot list (frame at 0.5 s)</div>
+  <div class="strip">
+    <img src="assets/tiktok/qc-shot-01.jpg" alt="Shot 1" loading="lazy"><img src="assets/tiktok/qc-shot-02.jpg" alt="Shot 2" loading="lazy"><img src="assets/tiktok/qc-shot-03.jpg" alt="Shot 3" loading="lazy"><img src="assets/tiktok/qc-shot-04.jpg" alt="Shot 4" loading="lazy"><img src="assets/tiktok/qc-shot-05.jpg" alt="Shot 5" loading="lazy"><img src="assets/tiktok/qc-shot-06.jpg" alt="Shot 6" loading="lazy"><img src="assets/tiktok/qc-shot-07.jpg" alt="Shot 7" loading="lazy"><img src="assets/tiktok/qc-shot-08.jpg" alt="Shot 8" loading="lazy"><img src="assets/tiktok/qc-shot-09.jpg" alt="Shot 9" loading="lazy"><img src="assets/tiktok/qc-shot-10.jpg" alt="Shot 10" loading="lazy">
+  </div>
+  <div class="sub">QC strip · final cut with subtitles (3 s → 60 s)</div>
+  <div class="strip">
+    <img src="assets/tiktok/tee-t3.jpg" alt="Final frame 3s" loading="lazy"><img src="assets/tiktok/tee-t7.jpg" alt="Final frame 7s" loading="lazy"><img src="assets/tiktok/tee-t12.jpg" alt="Final frame 12s" loading="lazy"><img src="assets/tiktok/tee-t20.jpg" alt="Final frame 20s" loading="lazy"><img src="assets/tiktok/tee-t30.jpg" alt="Final frame 30s" loading="lazy"><img src="assets/tiktok/tee-t38.jpg" alt="Final frame 38s" loading="lazy"><img src="assets/tiktok/tee-t48.jpg" alt="Final frame 48s" loading="lazy"><img src="assets/tiktok/tee-t55.jpg" alt="Final frame 55s" loading="lazy"><img src="assets/tiktok/tee-t60.jpg" alt="Final frame 60s" loading="lazy">
+  </div>
+  <div class="links">
+    <a href="https://www.tiktok.com/@theteecut" target="_blank" rel="noopener">Channel @theteecut ↗</a>
+    <a href="https://www.tiktok.com/@theteecut/video/7687446821169368328" target="_blank" rel="noopener">Gemini post ↗</a>
+    <a href="https://www.tiktok.com/@theteecut/video/7690094618666355989" target="_blank" rel="noopener">Bangkok flood post ↗</a>
+  </div>
+</div></section>
+
+<!-- 2 PRICE PIXEL -->
+<section id="pricepixel"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 02 · App</div>
+      <h2>Price Pixel — which one is really cheaper?</h2>
+    </div>
+    <div>
+      <p>A Thai pixel-art app for comparing unit prices while shopping. Built as a web PWA and wrapped for iOS with Capacitor, then extended by a second agent with money tracking and a freemium Pro tier.</p>
+      <div class="tags"><span class="tag">iOS + PWA</span><span class="tag">Capacitor</span><span class="tag">StoreKit 2 · Pro 29 THB</span><span class="tag warn">Preparing App Store submission</span></div>
+    </div>
+  </div>
+  <div class="grid g6">
+    <figure class="shot"><img src="assets/pricepixel/01-single.jpg" alt="Single item" loading="lazy"><figcaption><strong>Unit price</strong>Price per gram, instantly.</figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/02-compare-many.jpg" alt="Compare many" loading="lazy"><figcaption><strong>Compare 2–10</strong>Cheapest one wins.</figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/06-scan-price-tag.jpg" alt="Scan price tag" loading="lazy"><figcaption><strong>OCR scan</strong>Read the price tag.</figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/05-history.jpg" alt="Price history" loading="lazy"><figcaption><strong>History</strong>Track past prices.</figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/08-promo-calc.jpg" alt="Promo calculator" loading="lazy"><figcaption><strong>Promo calc</strong>Is “buy 2” worth it?</figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/12-quick-add.jpg" alt="Quick add" loading="lazy"><figcaption><strong>Quick add</strong>“หมูปิ้ง 50” → auto-categorized.</figcaption></figure>
+  </div>
+  <div class="grid g3 cards" style="margin-top:18px">
+    <div class="card"><h3>Shopping features</h3><ul><li>Compare 2–10 items by unit price</li><li>OCR price-tag scan</li><li>Price history and promo calculator</li><li>Shopping list</li></ul></div>
+    <div class="card"><h3>Money features</h3><ul><li>Income / expense tracker</li><li>Quick add with auto-categories (“หมูปิ้ง 50”)</li><li>Daily and monthly totals</li><li>Themes</li></ul></div>
+    <div class="card"><h3>Business model</h3><ul><li>Free: unit price + compare 2</li><li>Pro: one-time 29 THB via StoreKit 2</li><li>Paywall and App Store listing prepared</li><li>Status: getting ready to submit</li></ul></div>
+  </div>
+  <div class="grid g6" style="margin-top:18px">
+    <figure class="shot"><img src="assets/pricepixel/03-shopping-list.jpg" alt="Shopping list" loading="lazy"><figcaption><strong>Shopping list</strong></figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/04-saved-list.jpg" alt="Saved list" loading="lazy"><figcaption><strong>Saved lists</strong></figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/07-paywall.jpg" alt="Paywall" loading="lazy"><figcaption><strong>Pro paywall</strong></figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/09-pro-theme-spending.jpg" alt="Pro theme" loading="lazy"><figcaption><strong>Pro theme</strong></figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/10-income-expense.jpg" alt="Income and expense" loading="lazy"><figcaption><strong>Income / expense</strong></figcaption></figure>
+    <figure class="shot"><img src="assets/pricepixel/11-income-expense-daily.jpg" alt="Daily view" loading="lazy"><figcaption><strong>Daily view</strong></figcaption></figure>
+  </div>
+  <div class="links">
+    <a href="https://whytyx.github.io/price-pixel/" target="_blank" rel="noopener">Try the web app ↗</a>
+    <a href="https://whytyx.github.io/price-pixel/preview/" target="_blank" rel="noopener">Preview build ↗</a>
+  </div>
+</div></section>
+
+<!-- 3 GOLD -->
+<section id="gold"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 03 · Research</div>
+      <h2>XAU/USD M5 gold indicator — tested honestly</h2>
+    </div>
+    <div>
+      <p>A 5-minute gold signal indicator in Pine Script (TradingView) and MQL5 (MetaTrader 5). The point was not a pretty backtest but an honest one: walk-forward tests, real spreads, results in USD including the failures.</p>
+      <div class="tags"><span class="tag">Pine Script</span><span class="tag">MQL5</span><span class="tag warn">Win rate ~44–52%</span><span class="tag warn">Still on demo</span></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <figure class="light wide"><img src="assets/gold/v6_hold_trend_day_28sep.jpg" alt="v6 trend-hold example" loading="lazy"><figcaption><strong>v6 · trend-hold mode</strong>Example day, Sep 28.</figcaption></figure>
+    <figure class="light wide"><img src="assets/gold/v5_hf_busy_day.jpg" alt="v5 high frequency example" loading="lazy"><figcaption><strong>v5 · higher signal frequency</strong>Example of a busy day.</figcaption></figure>
+  </div>
+  <div class="grid g3 cards" style="margin-top:18px">
+    <div class="card"><h3>How it was tested</h3><ul><li>Walk-forward on 15 months of minute data</li><li>Real spreads included</li><li>1,400+ variants tested</li></ul></div>
+    <div class="card"><h3>What it does</h3><ul><li>Signal-frequency options</li><li>Daily loss stop</li><li>Trend-hold mode</li></ul></div>
+    <div class="card"><h3>Honest status</h3><ul><li>Win rate around 44–52%</li><li>Reported in USD, failures included</li><li>Running on demo only, not live money</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 4 HOTEL -->
+<section id="hotel"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 04 · Client work (internal training)</div>
+      <h2>SOP training decks for a riverside hotel</h2>
+    </div>
+    <div>
+      <p>12 English Google Slides training decks for the Reservations department of The Salil Hotel Riverside, in the hotel palette with a watercolor rabbit-parrot mascot. Each deck has presenter scripts per slide, plus an SOP accuracy audit report and a 10-slide Thai action plan for closing bookings in chat.</p>
+      <div class="tags"><span class="tag">12 SOP decks</span><span class="tag">Presenter scripts</span><span class="tag">SOP accuracy audit</span><span class="tag">Internal · not public</span></div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <figure class="mascot"><img src="assets/hotel/mascot_cutout.png" alt="Rabbit-parrot mascot" loading="lazy"></figure>
+    <figure class="wide"><img src="assets/hotel/deck-confirmation-01.jpg" alt="Reservation Confirmation deck" loading="lazy"><figcaption><strong>Reservation Confirmation</strong>Botanical watercolor cover.</figcaption></figure>
+    <figure class="wide"><img src="assets/hotel/deck-overbooking-03.jpg" alt="Overbooking deck" loading="lazy"><figcaption><strong>Overbooking</strong>Six-step process path.</figcaption></figure>
+    <figure class="wide"><img src="assets/hotel/deck-telephone-03.jpg" alt="Telephone deck" loading="lazy"><figcaption><strong>Telephone Reservations</strong>Phone-dialogue style.</figcaption></figure>
+    <figure class="wide"><img src="assets/hotel/deck-consumer-show-01.jpg" alt="Consumer show deck" loading="lazy"><figcaption><strong>Consumer Show</strong>Gallery-style cover.</figcaption></figure>
+    <figure class="wide"><img src="assets/hotel/deck-group-booking-03.jpg" alt="Group bookings deck" loading="lazy"><figcaption><strong>Group Bookings</strong>Policy cards.</figcaption></figure>
+  </div>
+  <div class="sub">Thai chat-closing action plan · 10 slides</div>
+  <div class="grid g5">
+    <figure class="wide"><img src="assets/hotel/chat-01.jpg" alt="Chat closing slide 1" loading="lazy"></figure>
+    <figure class="wide"><img src="assets/hotel/chat-03.jpg" alt="Chat closing slide 3" loading="lazy"></figure>
+    <figure class="wide"><img src="assets/hotel/chat-04.jpg" alt="Chat closing slide 4" loading="lazy"></figure>
+    <figure class="wide"><img src="assets/hotel/chat-08.jpg" alt="Chat closing slide 8" loading="lazy"></figure>
+    <figure class="wide"><img src="assets/hotel/chat-09.jpg" alt="Chat closing slide 9" loading="lazy"></figure>
+  </div>
+  <p class="mute" style="margin-top:14px;font-size:13.5px">Internal training material. Shown as rendered images only.</p>
+</div></section>
+
+<!-- 5 KSQUAD -->
+<section id="ksquad"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 05 · Websites (KSquad)</div>
+      <h2>Consulting & HR websites from a written brief</h2>
+    </div>
+    <div>
+      <p>An HR site, “Gayle People”, in three versions (quiet-luxury, vivid-full, vivid-cards), and “Born East Solutions”, an 8-page consulting site built from a .docx brief and redesigned twice, ending in a Gen Z neo-brutalist look in lime, lilac and coral. Plus a multi-page KSquad HR Partner site.</p>
+      <div class="tags"><span class="tag">Static sites</span><span class="tag">8 pages</span><span class="tag">Mobile responsive</span><span class="tag">3 design rounds</span></div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <figure class="wide"><img src="assets/web/genz-home-top.jpg" alt="Born East Gen Z home" loading="lazy"><figcaption><strong>Born East · final Gen Z style</strong>Neo-brutalist, lime + lilac + coral.</figcaption></figure>
+    <figure class="wide"><img src="assets/web/genz-home-mid.jpg" alt="Born East services" loading="lazy"><figcaption><strong>Born East · services</strong>Bold cards, hard shadows.</figcaption></figure>
+    <figure class="wide"><img src="assets/web/home-top-1280.jpg" alt="Born East earlier design" loading="lazy"><figcaption><strong>Born East · earlier round</strong>Before the final redesign.</figcaption></figure>
+    <figure class="wide"><img src="assets/web/gayle-quiet-luxury.jpg" alt="Gayle People quiet luxury" loading="lazy"><figcaption><strong>Gayle People · quiet-luxury</strong>One of three versions.</figcaption></figure>
+    <figure class="wide"><img src="assets/web/gayle-vivid-full.jpg" alt="Gayle People vivid full" loading="lazy"><figcaption><strong>Gayle People · vivid-full</strong>Colour-coded service pillars.</figcaption></figure>
+    <figure class="wide"><img src="assets/web/hr-partner.jpg" alt="KSquad HR Partner" loading="lazy"><figcaption><strong>KSquad HR Partner</strong>Multi-page hospitality HR site.</figcaption></figure>
+  </div>
+  <p class="mute" style="margin-top:14px;font-size:13.5px">All KSquad sites are static websites (HTML/CSS/JS on GitHub Pages).</p>
+  <div class="links">
+    <a href="https://whytyx.github.io/KSquad/born-east/" target="_blank" rel="noopener">Born East Solutions ↗</a>
+    <a href="https://whytyx.github.io/KSquad/" target="_blank" rel="noopener">KSquad hub (Gayle People) ↗</a>
+    <a href="https://whytyx.github.io/ksquad-hr-partner/" target="_blank" rel="noopener">KSquad HR Partner ↗</a>
+  </div>
+</div></section>
+
+<!-- 6 SUDGREEEK -->
+<section id="sudgreeek"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 06 · Online shop</div>
+      <h2>SUDGREEEK — a real Greek-yogurt shop online</h2>
+    </div>
+    <div>
+      <p>A pastel retro shop site for a real Greek-yogurt brand, on its own domain. Customers pick a Signature cup or build their own set, add to cart, apply a code and pay by PromptPay QR, then send the slip via LINE OA.</p>
+      <div class="tags"><span class="tag">sudgreek.com</span><span class="tag">Cloudflare HTTPS</span><span class="tag">PromptPay QR</span><span class="tag">LINE OA</span></div>
+    </div>
+  </div>
+  <div class="grid sg-top">
+    <figure><img src="assets/sudgreeek/home-desktop-tall.jpg" alt="SUDGREEEK home" loading="lazy" style="aspect-ratio:1440/1410;object-fit:cover;object-position:top"><figcaption><strong>Home · desktop</strong>Pastel retro theme, Thai first.</figcaption></figure>
+    <figure><img src="assets/sudgreeek/home-mobile.jpg" alt="SUDGREEEK mobile" loading="lazy" style="aspect-ratio:390/844;object-fit:cover;object-position:top"><figcaption><strong>Mobile</strong></figcaption></figure>
+  </div>
+  <div class="grid g3 cards" style="margin-top:18px">
+    <figure><img src="assets/sudgreeek/menu.jpg" alt="Signature menu" loading="lazy" style="aspect-ratio:1440/1060;object-fit:cover"><figcaption><strong>Signature menu</strong>Cups with size options.</figcaption></figure>
+    <figure><img src="assets/sudgreeek/build-set.jpg" alt="Build your own set" loading="lazy" style="aspect-ratio:1440/1060;object-fit:cover"><figcaption><strong>Build your own set</strong>Size → base → toppings.</figcaption></figure>
+    <figure><img src="assets/sudgreeek/slider.jpg" alt="Product slider" loading="lazy" style="aspect-ratio:1440/1060;object-fit:cover"><figcaption><strong>Product slider</strong>Real product photos.</figcaption></figure>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Shop features</h3><ul><li>Signature menu + build-your-own set</li><li>Cart and discount codes</li><li>Product photo slider</li></ul></div>
+    <div class="card"><h3>Ordering & setup</h3><ul><li>PromptPay QR payment, slip via LINE OA</li><li>Automatic order emails</li><li>Custom domain with Cloudflare HTTPS</li></ul></div>
+  </div>
+  <div class="links"><a href="https://sudgreek.com" target="_blank" rel="noopener">Visit sudgreek.com ↗</a></div>
+</div></section>
+
+<!-- 7 GAME -->
+<section id="game"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 07 · Game</div>
+      <h2>Bangkok Flood Climb</h2>
+    </div>
+    <div>
+      <p>An endless browser game with a Bangkok theme: 7-Eleven signs, BTS stations, pad thai stalls and Siam Paragon. It started as “Crate Tower”, a neon tower-stacking game with a Perfect bonus, and grew into a climber racing a rising flood. Installable as a PWA.</p>
+      <div class="tags"><span class="tag">HTML5 canvas</span><span class="tag">Installable PWA</span><span class="tag">Keyboard + touch</span><span class="tag">v1.7.2</span></div>
+    </div>
+  </div>
+  <div class="grid g4 keep4">
+    <figure class="vert"><img src="assets/game/title.jpg" alt="Title screen" loading="lazy" style="object-position:top"><figcaption><strong>Title + climber customizer</strong></figcaption></figure>
+    <figure class="vert"><img src="assets/game/play-1.jpg" alt="Gameplay" loading="lazy" style="object-position:top"><figcaption><strong>Gameplay</strong>BTS, Siam signs, rising water.</figcaption></figure>
+    <figure class="vert"><img src="assets/game/play-2.jpg" alt="Gameplay start" loading="lazy" style="object-position:top"><figcaption><strong>Start of a run</strong>Water counter at the top.</figcaption></figure>
+    <figure class="vert"><img src="assets/game/crate-tower.jpg" alt="Crate Tower first version" loading="lazy" style="object-position:top"><figcaption><strong>First version · Crate Tower</strong>Stacking with a Perfect bonus.</figcaption></figure>
+  </div>
+  <div class="links"><a href="https://whytyx.github.io/bangkok-flood-climb/" target="_blank" rel="noopener">Play Bangkok Flood Climb ↗</a></div>
+</div></section>
+
+<!-- 8 DIGITAL -->
+<section id="digital"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow">Project 08 · Digital products</div>
+      <h2>Café Template Collection</h2>
+    </div>
+    <div>
+      <p>Started with market research: 20 product ideas and a top-10 niche ranking for Thai and global buyers. The pick: 1080×1080 Instagram/Facebook post templates for cafés. Three sets (warm café, pop café, matcha), 10 posts each, in Thai and English: 60 posts, all hand-made vector illustrations, no stock.</p>
+      <div class="tags"><span class="tag">60 posts · TH + EN</span><span class="tag">Editable PPTX (Canva / PowerPoint)</span><span class="tag">Planned price $7.99</span><span class="tag warn">Not launched yet · no sales yet</span></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <figure><img src="assets/digital/warm-en.jpg" alt="Warm cafe set English" loading="lazy"><figcaption><strong>Warm café · English</strong></figcaption></figure>
+    <figure><img src="assets/digital/warm-th.jpg" alt="Warm cafe set Thai" loading="lazy"><figcaption><strong>Warm café · Thai</strong></figcaption></figure>
+    <figure><img src="assets/digital/pop-th.jpg" alt="Pop cafe set" loading="lazy"><figcaption><strong>Pop café · Thai</strong></figcaption></figure>
+    <figure><img src="assets/digital/matcha-th.jpg" alt="Matcha set" loading="lazy"><figcaption><strong>Matcha · Thai</strong></figcaption></figure>
+  </div>
+  <div class="grid g3 cards" style="margin-top:18px">
+    <div class="card"><h3>Research</h3><ul><li>20 digital product ideas</li><li>Top 10 niches ranked</li><li>Thai + global markets</li></ul></div>
+    <div class="card"><h3>Ready-to-sell pack</h3><ul><li>Editable PPTX for Canva / PowerPoint</li><li>Thai + English PDF guides, zipped</li><li>Etsy / Facebook listing kit</li></ul></div>
+    <div class="card"><h3>Status</h3><ul><li>Not launched yet, no sales yet</li><li>Etsy shop pending setup</li><li>Planned price $7.99</li></ul></div>
+  </div>
+</div></section>
+
+<!-- PROCESS -->
+<section id="process"><div class="wrap">
+  <div class="sh">
+    <div class="eyebrow">How I work with agents</div>
+    <h2>Brief. Build. Check. Ship.</h2>
+    <p>The same loop runs across every project, from a 60-second clip to an app.</p>
+  </div>
+  <div class="process">
+    <div class="card"><div class="k">01</div><h3>Brief</h3><p>I set the goal, audience and rules: tone, length, what must never be claimed.</p></div>
+    <div class="card"><div class="k">02</div><h3>Build</h3><p>Specialist agents research, write, design, code, narrate and edit in parallel.</p></div>
+    <div class="card"><div class="k">03</div><h3>Check</h3><p>Self-QC, then an editor or reviewer agent sends notes back until it passes: frames, facts, layouts, backtests.</p></div>
+    <div class="card"><div class="k">04</div><h3>Ship</h3><p>I review and sign off. Then it goes live: a post, a site, an app build or a product pack.</p></div>
+  </div>
+  <div class="callout"><strong>Honesty rules.</strong> Status labels on this page are kept straight: posted vs. produced, live vs. demo, launched vs. not yet. Where something is unfinished, it says so.</div>
+</div></section>
+
+<!-- LINKS -->
+<section id="links"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Results & links</div><h2>Where to see it.</h2></div>
+  <div class="index">
+    <a href="https://www.tiktok.com/@theteecut" target="_blank" rel="noopener"><b>@theteecut ↗</b><span>TikTok · Gemini + flood posts</span></a>
+    <a href="https://whytyx.github.io/price-pixel/" target="_blank" rel="noopener"><b>Price Pixel ↗</b><span>Web app · iOS in prep</span></a>
+    <a href="https://sudgreek.com" target="_blank" rel="noopener"><b>SUDGREEEK ↗</b><span>Live shop · sudgreek.com</span></a>
+    <a href="https://whytyx.github.io/bangkok-flood-climb/" target="_blank" rel="noopener"><b>Bangkok Flood Climb ↗</b><span>Playable PWA game</span></a>
+    <a href="https://whytyx.github.io/KSquad/born-east/" target="_blank" rel="noopener"><b>Born East Solutions ↗</b><span>8-page static site</span></a>
+    <a href="https://whytyx.github.io/KSquad/" target="_blank" rel="noopener"><b>KSquad hub ↗</b><span>Gayle People · 3 versions</span></a>
+    <a href="https://whytyx.github.io/ksquad-hr-partner/" target="_blank" rel="noopener"><b>KSquad HR Partner ↗</b><span>Multi-page static site</span></a>
+    <a href="https://whytyx.github.io/price-pixel/preview/" target="_blank" rel="noopener"><b>Price Pixel preview ↗</b><span>Preview build</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">Built by Tee <span>+</span> a team of AI agents.</div>
+  <p>The TEE CUT · Bangkok · 2026</p>
+</div></footer>
+
+</body>
+</html>
